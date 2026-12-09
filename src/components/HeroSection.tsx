@@ -159,18 +159,34 @@ export function HeroSection({
             initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col justify-between border border-[#141414] bg-[#141414] text-[#F5F4EF] min-h-[300px] lg:min-h-[380px]"
+            className="lg:col-span-5 flex flex-col justify-between border border-[#141414] bg-[#141414] text-[#F5F4EF] min-h-[340px] lg:min-h-[380px] overflow-hidden"
           >
             {hasCustomPhoto ? (
-              <div className="relative flex-1 overflow-hidden">
-                <img
-                  src={PROFILE_CONFIG.portrait.url}
-                  alt={PROFILE_CONFIG.portrait.alt[lang]}
-                  referrerPolicy="no-referrer"
-                  onError={() => setPhotoLoadFailed(true)}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <>
+                <div className="relative flex-1 min-h-[320px] sm:min-h-[380px] lg:min-h-0 overflow-hidden bg-[#D4D4D6]">
+                  <img
+                    src={PROFILE_CONFIG.portrait.url}
+                    alt={PROFILE_CONFIG.portrait.alt[lang]}
+                    loading="eager"
+                    decoding="async"
+                    onError={() => setPhotoLoadFailed(true)}
+                    className="absolute inset-0 w-full h-full object-cover object-[50%_54%]"
+                  />
+                </div>
+                <div className="px-5 py-3.5 border-t border-[#F5F4EF]/15 bg-[#141414] flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="font-mono text-xs text-[#F5F4EF] truncate">
+                      {PROFILE_CONFIG.fullName}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#858580] truncate">
+                      {t.hero.portraitCaption}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#D2F65A] shrink-0 tabular-nums">
+                    CM / DLA
+                  </span>
+                </div>
+              </>
             ) : (
               <div className="relative flex-1 p-7 md:p-8 flex flex-col justify-between overflow-hidden">
                 <div

@@ -26,11 +26,16 @@ export const GITHUB_SYNC_CONFIG = {
  * Sans sélection manuelle, les 6 dépôts publics les plus complets sont sélectionnés automatiquement.
  */
 export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
-  // Exemple :
-  // scholfrind: {
-  //   repoName: 'Scholfrind',
-  //   featured: true,
-  //   featuredOrder: 1,
-  //   screenshots: ['/screenshots/scholfrind.png'],
-  // },
+  scholfrind: {
+    repoName: 'Scholfrind',
+    demoUrl: 'https://scholarfind-1.ai.studio/',
+  },
+  emplyeecare: {
+    repoName: 'EmplyeeCAre',
+    demoUrl: 'https://employeecare-espace-responsable.ai.studio/',
+  },
+  piihcommerce: {
+    repoName: 'piihcommerce',
+    demoUrl: 'https://piihcommerce.vercel.app/',
+  },
 };

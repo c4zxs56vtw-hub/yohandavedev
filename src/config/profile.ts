@@ -51,7 +51,7 @@ export const PROFILE_CONFIG = {
   },
 
   portrait: {
-    url: '',
+    url: '/assets/aistudio/Portrait_professionnel_en_chemise_blanche_0d14c8fd.png',
     alt: {
       fr: 'Portrait de Onobiono Elogo Dave Yohan',
       en: 'Portrait of Onobiono Elogo Dave Yohan',

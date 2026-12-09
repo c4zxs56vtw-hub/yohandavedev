@@ -705,6 +705,15 @@ function loadDiskSnapshot(): ProjectsApiResponse | null {
     const raw = fs.readFileSync(DISK_CACHE_PATH, 'utf8');
     const parsed = JSON.parse(raw) as ProjectsApiResponse;
     if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+      parsed.projects = parsed.projects.map((p) => {
+        const override = PROJECT_OVERRIDES[p.name.toLowerCase()];
+        if (!override) return p;
+        return {
+          ...p,
+          displayTitle: override.displayTitle ?? p.displayTitle,
+          demoUrl: sanitizeExternalUrl(override.demoUrl) ?? p.demoUrl,
+        };
+      });
       return parsed;
     }
     return null;
